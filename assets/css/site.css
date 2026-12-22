@@ -157,11 +157,9 @@ p  { max-width: 68ch; }
 .feature-card p  { color: var(--c-muted); font-size: .93rem; max-width: none; }
 
 /* ───── Screenshots ───── */
-.screenshots-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: 2rem;
+.screenshot-item {
+  max-width: 900px;
+  margin-inline: auto;
 }
 .screenshot-item figcaption {
   margin-top: .75rem;
@@ -327,9 +325,6 @@ p  { max-width: 68ch; }
 .cli-guide ul { list-style: disc; padding-left: 1.5rem; }
 
 /* ───── Responsive ───── */
-@media (min-width: 600px) {
-  .screenshots-grid { grid-template-columns: repeat(2, 1fr); }
-}
 @media (min-width: 880px) {
   .hero-inner { grid-template-columns: 1fr 1fr; }
   .hero-desc  { max-width: none; }
