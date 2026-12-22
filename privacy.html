@@ -25,7 +25,7 @@
         <li><a href="privacy.html" aria-current="page">Privacy</a></li>
         <li><a href="terms.html">Terms</a></li>
       </ul>
-      <a href="downloads/PDFCombiner-Setup.msi" class="btn btn-primary btn-sm" download>
+      <a href="index.html#download" class="btn btn-primary btn-sm">
         ⬇ Download
       </a>
     </div>
@@ -39,7 +39,7 @@
       <a href="index.html" class="back">← Back to home</a>
 
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 15 May 2026</p>
+      <p class="updated">Last updated 22 December 2026</p>
 
       <p>
         This Privacy Policy describes what information PDF Combiner ("the application", "we", "us") collects,
@@ -50,8 +50,6 @@
       <h2>1. Data we do NOT collect</h2>
       <ul>
         <li>We do <strong>not</strong> collect, transmit, or store any of your PDF files or their contents.</li>
-        <li>We do <strong>not</strong> use any analytics, telemetry, or crash-reporting service that sends data to third parties.</li>
-        <li>We do <strong>not</strong> track your usage of the application, which files you open, or how often you use it.</li>
         <li>We do <strong>not</strong> require you to create an account.</li>
         <li>We do <strong>not</strong> collect your name, address, or any other personally identifying information unless you initiate a donation.</li>
       </ul>
@@ -61,30 +59,31 @@
       <h3>2.1 Hardware machine ID</h3>
       <p>
         On first launch, PDF Combiner generates a <strong>machine ID</strong> — a one-way MD5 hash derived from
-        hardware identifiers (CPU ID, BIOS serial, primary MAC address, GPU name).
-        This hash is used solely to activate and validate your license without requiring an account or login.
+        hardware identifiers from your processor, BIOS, network adapter, motherboard, and graphics card.
+        The application uses this ID for licensing, update checks, and error reports.
         The machine ID:
       </p>
       <ul>
-        <li>Is sent to our backend (Azure Functions) only when checking for an available license at startup.</li>
-        <li>Is stored in Azure Table Storage associated with your license record, if you have donated.</li>
-        <li>Cannot be used to identify you personally — it is a one-way hardware fingerprint.</li>
+        <li>Is sent to the PDF Combiner service for checks and error reports, and to PayPal if you donate through the app.</li>
+        <li>Is stored in Azure Table Storage with service logs and is used to find your license record.</li>
         <li>Is displayed in the About window so you can share it when requesting support.</li>
       </ul>
 
       <h3>2.2 Version-check request</h3>
       <p>
-        At startup, the application sends a single HTTP request to our backend to check for a newer version
-        and to validate your license. This request includes:
+        The application requests update and license information at startup and when running a command-line merge.
+        The request includes the application name, the current machine ID, and the previously saved machine ID
+        so the service can look up a license after a hardware change. The service records the machine ID,
+        application name, and time of the check.
       </p>
-      <ul>
-        <li>Your machine ID (see above).</li>
-        <li>The current application version number.</li>
-      </ul>
       <p>
-        No IP address is stored beyond what is automatically logged by the hosting platform (Azure Functions)
-        in its standard infrastructure logs, which are retained for a short period and used only for
-        diagnosing service issues.
+        Azure Functions may record the IP address in its infrastructure logs.
+      </p>
+
+      <h3>2.3 Error reports</h3>
+      <p>
+        The application may send an error report with the machine ID, app version, error message,
+        stack trace, and severity. The service stores these reports in Azure Table Storage to diagnose errors.
       </p>
 
       <h2>3. Data you provide voluntarily (donation / licensing)</h2>
@@ -93,12 +92,11 @@
         following information with us:
       </p>
       <ul>
-        <li>Your <strong>PayPal email address</strong> — used to match the donation to a license record.</li>
-        <li>Your first name — included in PayPal's donation notification email, used only for greeting purposes.</li>
+        <li>Your <strong>PayPal email address</strong>, used to send a confirmation through MailerLite.</li>
+        <li>Your computer ID in the donation reference, used to activate the license for that computer.</li>
       </ul>
       <p>
-        This data is stored in Azure Table Storage and is used exclusively to activate and renew your license.
-        It is never sold, shared with third parties, or used for marketing without your explicit consent.
+        The license record in Azure Table Storage is keyed by your computer ID.
       </p>
       <p>
         To exercise your right to access or delete this data, email
@@ -116,7 +114,7 @@
         <li>The last version-check date.</li>
         <li>The download URL for the latest version.</li>
       </ul>
-      <p>This data never leaves your device except as described in section 2.2.</p>
+      <p>The app also saves the last known machine ID for license lookup as described above.</p>
 
       <h2>5. This website</h2>
       <p>

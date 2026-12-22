@@ -173,9 +173,9 @@ p  { max-width: 68ch; }
 .screenshots-grid {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: center;
   gap: 2rem;
 }
-.screenshot-item { }
 .screenshot-item figcaption {
   margin-top: .75rem;
   text-align: center;
@@ -188,24 +188,6 @@ p  { max-width: 68ch; }
   box-shadow: var(--sh-lg);
   border: 1px solid var(--c-border);
 }
-/* Placeholder shown when real screenshot is not yet supplied */
-.screenshot-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .75rem;
-  background: var(--c-surface);
-  border: 2px dashed var(--c-border);
-  border-radius: var(--radius-lg);
-  aspect-ratio: 16 / 10;
-  color: var(--c-muted);
-  font-size: .9rem;
-  text-align: center;
-  padding: 2rem;
-}
-.screenshot-placeholder .ph-icon { font-size: 3rem; opacity: .4; }
-.screenshot-placeholder strong { color: var(--c-text); font-size: 1rem; }
 
 /* ───── Requirements ───── */
 .req-wrapper {
