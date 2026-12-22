@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://michaljankowskii.github.io/PDFCombierPage/sitemap.xml
+Sitemap: https://michaljankowskii.github.io/PDFCombinerPage/sitemap.xml
