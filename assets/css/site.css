@@ -38,6 +38,7 @@ ul { list-style: none; }
   padding-inline: 1.25rem;
 }
 .section        { padding-block: 5rem; }
+.section[id]    { scroll-margin-top: 4.5rem; }
 .section-alt    { background: var(--c-surface); }
 .section-title  { margin-bottom: 3rem; }
 
@@ -111,24 +112,10 @@ p  { max-width: 68ch; }
   gap: 3rem;
   align-items: center;
 }
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  background: var(--c-red-pale);
-  color: var(--c-red-dark);
-  font-size: .82rem;
-  font-weight: 600;
-  padding: .3rem .9rem;
-  border-radius: 999px;
-  margin-bottom: 1.25rem;
-  border: 1px solid #ffcdd2;
-}
 .hero-title span { color: var(--c-red); }
 .hero-desc { font-size: 1.15rem; color: var(--c-muted); margin-block: 1.25rem 2rem; max-width: 52ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .hero-meta { margin-top: 1.5rem; font-size: .85rem; color: var(--c-muted); }
-.hero-meta a { color: var(--c-muted); text-decoration: underline; }
 
 .hero-image {
   position: relative;
@@ -168,6 +155,8 @@ p  { max-width: 68ch; }
 }
 .feature-card h3 { margin-bottom: .4rem; }
 .feature-card p  { color: var(--c-muted); font-size: .93rem; max-width: none; }
+.feature-notes { margin-top: 1.5rem; color: var(--c-muted); font-size: .93rem; }
+.feature-notes p + p { margin-top: .5rem; }
 
 /* ───── Screenshots ───── */
 .screenshots-grid {
@@ -271,6 +260,8 @@ p  { max-width: 68ch; }
 .oss-banner p { color: var(--c-muted); font-size: .93rem; max-width: none; }
 .oss-banner strong { color: var(--c-text); }
 
+.download-alternatives { margin-top: 1rem; font-size: .9rem; }
+
 /* ───── Footer ───── */
 .site-footer {
   background: #111827;
@@ -345,8 +336,18 @@ p  { max-width: 68ch; }
   .hero-inner { grid-template-columns: 1fr 1fr; }
   .hero-desc  { max-width: none; }
 }
+@media (max-width: 799px) {
+  .site-nav { position: static; }
+  .nav-inner { flex-wrap: wrap; gap: .65rem 1rem; height: auto; padding-block: .75rem; }
+  .nav-inner > .btn { width: auto; }
+  .nav-links { order: 1; flex: 1 0 100%; flex-wrap: wrap; gap: .35rem 1rem; }
+  .section[id] { scroll-margin-top: 0; }
+}
 @media (max-width: 599px) {
-  .nav-links              { display: none; }
+  .section                { padding-block: 3rem; }
+  .section-title          { margin-bottom: 1.75rem; }
+  .hero                   { padding-block: 3rem; }
+  .hero-inner             { gap: 1.75rem; }
   .hero-actions           { flex-direction: column; }
   .btn                    { width: 100%; justify-content: center; }
   .footer-inner           { flex-direction: column; }
