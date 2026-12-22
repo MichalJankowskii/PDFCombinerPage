@@ -112,15 +112,15 @@ p  { max-width: 68ch; }
   gap: 3rem;
   align-items: center;
 }
-.hero-title span { color: var(--c-red); }
+.hero-title span { display: block; color: var(--c-red); }
 .hero-desc { font-size: 1.15rem; color: var(--c-muted); margin-block: 1.25rem 2rem; max-width: 52ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .hero-meta { margin-top: 1.5rem; font-size: .85rem; color: var(--c-muted); }
 
 .hero-image {
-  position: relative;
+  display: block;
+  scroll-margin-top: 4.5rem;
   border-radius: var(--radius-lg);
-  overflow: hidden;
   box-shadow: var(--sh-lg);
   border: 1px solid var(--c-border);
   background: var(--c-surface);
@@ -155,24 +155,6 @@ p  { max-width: 68ch; }
 }
 .feature-card h3 { margin-bottom: .4rem; }
 .feature-card p  { color: var(--c-muted); font-size: .93rem; max-width: none; }
-
-/* ───── Screenshots ───── */
-.screenshot-item {
-  max-width: 900px;
-  margin-inline: auto;
-}
-.screenshot-item figcaption {
-  margin-top: .75rem;
-  text-align: center;
-  color: var(--c-muted);
-  font-size: .9rem;
-}
-.screenshot-img {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--sh-lg);
-  border: 1px solid var(--c-border);
-}
 
 /* ───── Requirements ───── */
 .req-wrapper {
@@ -326,7 +308,7 @@ p  { max-width: 68ch; }
 
 /* ───── Responsive ───── */
 @media (min-width: 880px) {
-  .hero-inner { grid-template-columns: 1fr 1fr; }
+  .hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .hero-desc  { max-width: none; }
 }
 @media (max-width: 799px) {
