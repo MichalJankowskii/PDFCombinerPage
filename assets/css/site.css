@@ -241,6 +241,7 @@ p  { max-width: 68ch; }
   margin-bottom: .5rem;
 }
 .license-card h3 { font-size: 1.4rem; }
+.license-card p + p { margin-top: .75rem; }
 .license-price { font-size: 2rem; font-weight: 800; margin-block: .75rem 1rem; }
 .license-price em { font-style: normal; font-size: .95rem; font-weight: 400; color: var(--c-muted); }
 .license-features { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.75rem; flex: 1; }
@@ -320,6 +321,21 @@ p  { max-width: 68ch; }
 .legal-page ul li { color: #374151; font-size: .97rem; }
 .legal-page a  { color: var(--c-link); }
 .legal-page .back { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; margin-bottom: 2rem; }
+
+/* ───── Command-line guide ───── */
+.cli-guide { max-width: 800px; margin-inline: auto; padding-block: 4rem; }
+.cli-guide h1 { margin-bottom: .75rem; }
+.cli-guide h2 { font-size: 1.4rem; margin-block: 2rem .6rem; }
+.cli-guide p, .cli-guide pre { margin-bottom: .9rem; }
+.cli-guide pre {
+  overflow-x: auto;
+  padding: .85rem 1rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  font-size: .9rem;
+}
+.cli-guide ul { list-style: disc; padding-left: 1.5rem; }
 
 /* ───── Responsive ───── */
 @media (min-width: 600px) {

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command-line guide — PDF Combiner</title>
+  <meta name="description" content="Merge PDFs from PowerShell with PDF Combiner 3.0. Learn page ranges, batch file lists, compression, encryption, and exit codes.">
+  <link rel="canonical" href="https://michaljankowskii.github.io/PDFCombinerPage/cli.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        PDF Combiner
+      </a>
+      <a href="index.html#download" class="btn btn-primary btn-sm">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <article class="cli-guide">
+    <h1>Command-line guide</h1>
+    <p>Use PDF Combiner 3.0 to merge PDFs from PowerShell or a script without opening the app window.</p>
+
+    <h2>Merge your first PDFs</h2>
+    <p>Open PowerShell in the folder containing your PDFs. The examples use the default installation path of the
+       classic installer. If you installed the app elsewhere or use an unpackaged build, set
+       <code>$pdfCombiner</code> to the full path to your <code>PDFCombiner.exe</code>.</p>
+    <pre><code>$pdfCombiner = Join-Path $env:LOCALAPPDATA 'Programs\PDF Combiner\PDFCombiner.exe'
+&amp; $pdfCombiner combine -o 'merged.pdf' 'cover.pdf' 'report.pdf'</code></pre>
+    <p>The output contains all pages of <code>cover.pdf</code>, followed by all pages of <code>report.pdf</code>.
+       <code>-o</code> and <code>--output</code> are equivalent. Choose a different path from every input file.</p>
+
+    <h2>Select pages</h2>
+    <p>Put the page range immediately after the filename, inside the same quotes.
+       <code>[2-5]</code> includes pages 2 through 5, and <code>[5]</code> includes page 5 only.
+       Page numbers start at 1. Invalid ranges and ranges beyond the end of a PDF return an error.</p>
+    <pre><code>&amp; $pdfCombiner combine -o 'extract.pdf' 'project brief.pdf[2-5]' 'appendix.pdf[1]'</code></pre>
+
+    <h2>Merge from a file list</h2>
+    <p>Save one path per line in <code>files.txt</code>. You can append a page range to each path.
+       Leave paths unquoted, even when they contain spaces. Blank lines and lines beginning with <code>#</code> are ignored.
+       Relative paths are resolved from the current working directory.</p>
+    <pre><code># files.txt
+C:\Reports\cover.pdf
+C:\Reports\monthly report.pdf[1-3]
+C:\Reports\appendix.pdf</code></pre>
+    <pre><code>&amp; $pdfCombiner combine --output 'batch.pdf' --input 'files.txt'</code></pre>
+    <p>If you also pass filenames directly to <code>combine</code>, they come first, followed by the entries in the list.</p>
+
+    <h2>Compress and encrypt with Pro</h2>
+    <p><code>--compress</code> accepts <code>none</code> (the default), <code>medium</code>, or <code>high</code>.
+       The <code>medium</code> and <code>high</code> presets and <code>--encrypt</code> require Pro. <code>--encrypt</code> applies AES-256
+       encryption and prompts for a password in an interactive terminal.</p>
+    <pre><code>&amp; $pdfCombiner combine -o 'secure.pdf' --compress medium --encrypt 'report.pdf'</code></pre>
+    <p>For unattended runs, pass a password with <code>--encrypt --password</code>.
+       Keep the password out of source code and logs. Command-line arguments may be visible to other processes.</p>
+    <p>Basic merging is available on the Free tier, which appends one informational page to the output.</p>
+
+    <h2 id="activate-pro">Activate Pro after donating</h2>
+    <p>Use the <strong>Donate</strong> button in PDF Combiner on the PC you want to activate.
+       Give the donation a few minutes to process, then run <code>combine</code> on that PC while it is online.
+       Each merge checks for the license automatically. If the check times out, the CLI uses its cached license.
+       There is no separate activation command.</p>
+    <p>To check that Pro is active from Windows Command Prompt (CMD), run a merge with compression.
+       Use an existing <code>report.pdf</code> in the current folder and pick an unused output path.</p>
+    <pre><code>start "" /wait "%LOCALAPPDATA%\Programs\PDF Combiner\PDFCombiner.exe" combine -o "pro-check.pdf" --compress medium "report.pdf"
+echo %ERRORLEVEL%</code></pre>
+    <p>Exit code <code>0</code> confirms the Pro merge succeeded. If it returns <code>2</code>, wait a little
+       longer and rerun the command while online.</p>
+    <p>If the desktop app still adds an informational page after you donate, wait a few minutes,
+       close and reopen PDF Combiner to refresh the license, then create the PDF again.</p>
+
+    <h2>Check the result in a script</h2>
+    <p>On success, <code>combine</code> writes the output path to standard output. It writes progress and errors to
+       standard error. In PowerShell, use <code>Start-Process -Wait</code> to wait for the merge and read its exit code.</p>
+    <pre><code>$process = Start-Process -FilePath $pdfCombiner -Wait -PassThru -NoNewWindow `
+    -ArgumentList 'combine -o merged.pdf cover.pdf report.pdf' `
+    -RedirectStandardOutput 'merge.stdout.txt' -RedirectStandardError 'merge.stderr.txt'
+if ($process.ExitCode -eq 0) {
+    Get-Content 'merge.stdout.txt'
+}</code></pre>
+    <ul>
+      <li><code>0</code> — Merge succeeded.</li>
+      <li><code>1</code> — Invalid arguments, input error, or merge failure.</li>
+      <li><code>2</code> — Compression or encryption requires a Pro license.</li>
+    </ul>
+
+    <h2>Help and version</h2>
+    <pre><code>&amp; $pdfCombiner --help
+&amp; $pdfCombiner combine --help
+&amp; $pdfCombiner --version</code></pre>
+    <p>To open the app window, run the executable with no arguments or with <code>--gui</code>.</p>
+  </article>
+</main>
+
+</body>
+</html>
