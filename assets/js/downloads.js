@@ -1,4 +1,4 @@
-async function showPublishedDownloads() {
+async function showPublishedVersion() {
   const response = await fetch('downloads/PDFCombiner-Setup.version.txt');
   if (!response.ok) {
     return;
@@ -11,15 +11,8 @@ async function showPublishedDownloads() {
   }
 
   document.getElementById('download-status').textContent = `Version ${release[1]} for Windows x64`;
-  document.getElementById('release-downloads').hidden = false;
-  document.getElementById('previous-download').hidden = true;
-
-  const heroDownload = document.getElementById('hero-download');
-  heroDownload.textContent = 'Download for Windows (.exe)';
-  heroDownload.href = document.getElementById('classic-installer').href;
-  heroDownload.setAttribute('download', '');
 }
 
-showPublishedDownloads().catch(() => {
-  // The previous installer stays available if the release metadata cannot be retrieved.
+showPublishedVersion().catch(() => {
+  // Keep the default download description if version metadata cannot be retrieved.
 });
